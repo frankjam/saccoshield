@@ -1,0 +1,66 @@
+{
+  "target": "http://127.0.0.1:8099/api/health",
+  "date": "2026-12-04 17:14 UTC",
+  "tool": "SaccoShield 0.1.0",
+  "findings": [
+    {
+      "check": "https",
+      "severity": "high",
+      "status": "fail",
+      "evidence": "The service is reached over plain http://, so traffic can be read or changed in transit.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "nosniff",
+      "severity": "low",
+      "status": "pass",
+      "evidence": "X-Content-Type-Options: nosniff",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "server_disclosure",
+      "severity": "low",
+      "status": "pass",
+      "evidence": "No software versions in response headers.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "cors",
+      "severity": "high",
+      "status": "pass",
+      "evidence": "Unknown origins are not allowed.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "exposed_path",
+      "severity": "high",
+      "status": "pass",
+      "evidence": "None of 9 common sensitive paths are exposed.",
+      "location": ""
+    },
+    {
+      "check": "api_docs",
+      "severity": "low",
+      "status": "pass",
+      "evidence": "No public API documentation found at common paths.",
+      "location": ""
+    },
+    {
+      "check": "rate_limit",
+      "severity": "medium",
+      "status": "pass",
+      "evidence": "Rate limiting detected after 6 requests (HTTP 429).",
+      "location": "/api/login"
+    },
+    {
+      "check": "callback",
+      "severity": "high",
+      "status": "pass",
+      "evidence": "Unauthenticated test callback was rejected (HTTP 403).",
+      "location": "/mpesa/callback"
+    }
+  ],
+  "score": 75,
+  "grade": "B",
+  "fingerprint": "59b01b3845809f826e823cf5ef26108e38d4eca7e754bc30be3ab04139a47e89"
+}

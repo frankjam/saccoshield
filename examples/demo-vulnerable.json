@@ -1,0 +1,73 @@
+{
+  "target": "http://127.0.0.1:8099/api/health",
+  "date": "2026-12-04 17:13 UTC",
+  "tool": "SaccoShield 0.1.0",
+  "findings": [
+    {
+      "check": "https",
+      "severity": "high",
+      "status": "fail",
+      "evidence": "The service is reached over plain http://, so traffic can be read or changed in transit.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "nosniff",
+      "severity": "low",
+      "status": "fail",
+      "evidence": "No X-Content-Type-Options: nosniff header.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "server_disclosure",
+      "severity": "low",
+      "status": "fail",
+      "evidence": "Server: Apache/2.4.29 PHP/7.2.24",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "cors",
+      "severity": "high",
+      "status": "fail",
+      "evidence": "An unknown website's Origin was copied into Access-Control-Allow-Origin together with Access-Control-Allow-Credentials: true, so any website can make logged-in requests as your users.",
+      "location": "http://127.0.0.1:8099/api/health"
+    },
+    {
+      "check": "exposed_path",
+      "severity": "high",
+      "status": "fail",
+      "evidence": "GET /.env returned HTTP 200 with real content.",
+      "location": "/.env"
+    },
+    {
+      "check": "exposed_path",
+      "severity": "high",
+      "status": "fail",
+      "evidence": "GET /actuator/env returned HTTP 200 with real content.",
+      "location": "/actuator/env"
+    },
+    {
+      "check": "api_docs",
+      "severity": "low",
+      "status": "warn",
+      "evidence": "Public API documentation at: /v3/api-docs",
+      "location": "/v3/api-docs"
+    },
+    {
+      "check": "rate_limit",
+      "severity": "medium",
+      "status": "fail",
+      "evidence": "15 POST requests in a row were all answered (HTTP 401 x15); no 429 and no rate-limit headers.",
+      "location": "/api/login"
+    },
+    {
+      "check": "callback",
+      "severity": "medium",
+      "status": "warn",
+      "evidence": "An unsigned test callback from an unknown source was accepted (HTTP 200), and an identical replay was accepted too (HTTP 200). A 200 alone is not proof of a flaw, because providers expect an acknowledgement, but you must confirm that your system verifies every transaction with the provider and ignores callbacks from other sources.",
+      "location": "/mpesa/callback"
+    }
+  ],
+  "score": 0,
+  "grade": "D",
+  "fingerprint": "f45e4e4f5656bb0232ebddfd77b49075193ed83f5cca5f7be13bd7ef8de037bd"
+}
